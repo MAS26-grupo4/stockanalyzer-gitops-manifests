@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stockanalyzer
+  namespace: stockanalyzer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: stockanalyzer
+  template:
+    metadata:
+      labels:
+        app: stockanalyzer
+    spec:
+      containers:
+        - name: stockanalyzer
+          image: ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.1.0
+          ports:
+            - containerPort: 8000
