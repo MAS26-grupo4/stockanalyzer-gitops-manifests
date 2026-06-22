@@ -12,11 +12,9 @@ Manifiestos K8s declarativos para desplegar la imagen de [stockanalyzer-gitops](
 └── hpa.yaml            # HorizontalPodAutoscaler (CPU 70%, 2-5 réplicas)
 ```
 
-Sin Helm, sin Kustomize, sin overlays. 4 archivos planos, fáciles de leer y de aplicar con `kubectl apply -f`.
-
 ## Imagen desplegada
 
-`ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.1.0` — debe estar **pública** en ghcr.io para que el clúster haga pull sin credenciales.
+`ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.3.0` — debe estar **pública** en ghcr.io para que el clúster haga pull sin credenciales.
 
 Verificar visibilidad: https://github.com/orgs/MAS26-grupo4/packages/container/stockanalyzer-gitops/settings
 
@@ -50,11 +48,11 @@ kubectl -n stockanalyzer get hpa
 Editar `deployment.yaml`, cambiar el tag de `image:` y commitear:
 
 ```bash
-# Ejemplo: bump a v1.3.0
+# Ejemplo: v1.3.0
 # image: ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.3.0
 git add deployment.yaml
 git commit -m "bump: image v1.1.0 → v1.3.0"
 git push origin main
 ```
 
-Si usás Argo CD o Flux contra este repo, el cambio se sincroniza solo.
+Si usamos Argo CD o Flux contra este repo, el cambio se sincroniza solo.

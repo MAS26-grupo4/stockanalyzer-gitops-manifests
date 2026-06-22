@@ -15,6 +15,10 @@ spec:
     spec:
       containers:
         - name: stockanalyzer
-          image: ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.1.0
+          image: ghcr.io/mas26-grupo4/stockanalyzer-gitops:v1.3.0
           ports:
             - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
